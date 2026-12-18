@@ -7,6 +7,8 @@ pluginManagement {
         includeGroupByRegex("androidx.*")
       }
     }
+    // Google-hosted Maven Central mirror helps avoid Maven Central HTTP 429 rate limits.
+    maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
     mavenCentral()
     gradlePluginPortal()
   }
@@ -18,6 +20,8 @@ dependencyResolutionManagement {
   repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
   repositories {
     google()
+    // Fallback mirror for Maven Central artifacts (including KSP).
+    maven { url = uri("https://maven-central.storage-download.googleapis.com/maven2") }
     mavenCentral()
   }
 }
